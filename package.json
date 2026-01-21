@@ -1,6 +1,6 @@
 {
   "name": "@alvaroadlf/bugsink-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Professional MCP server for interacting with Bugsink error tracking via LLMs. Supports multiple languages.",
   "author": "Alvaro Araoz",
   "license": "MIT",
@@ -39,9 +39,7 @@
     "url": "https://github.com/alvaroadlf/bugsink-mcp.git"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0"
-  },
-  "peerDependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
     "zod": "^4.3.5"
   },
   "devDependencies": {
@@ -49,8 +47,7 @@
     "prettier": "^3.0.0",
     "tsx": "^4.0.0",
     "typescript": "^5.7.0",
-    "vitest": "^4.0.17",
-    "zod": "^4.3.5"
+    "vitest": "^4.0.17"
   },
   "engines": {
     "node": ">=18.0.0"

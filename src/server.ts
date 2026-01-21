@@ -20,7 +20,7 @@ export class BugsinkServer {
 
         this.server = new McpServer({
             name: "@alvaroadlf/bugsink-mcp",
-            version: "1.0.0",
+            version: "1.0.1",
         });
 
         this.registerTools();
