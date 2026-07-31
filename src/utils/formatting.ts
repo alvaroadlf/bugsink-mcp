@@ -32,6 +32,7 @@ export function formatEvent(event: Event, includeStacktrace = false) {
         event_id: event.event_id,
         id: event.id,
         timestamp: event.timestamp,
+        ingested_at: event.ingested_at || i18n.t("common.na"),
         project_id: event.project,
         issue_id: event.issue
     });

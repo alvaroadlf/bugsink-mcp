@@ -3,7 +3,7 @@ import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { BugsinkClient } from "../bugsink-client.js";
 import { i18n } from "../i18n/index.js";
-import { formatIssue, formatEvent } from "../utils/formatting.js";
+import { formatIssue, formatEvent, getIssueStatus } from "../utils/formatting.js";
 
 export function registerIssueTools(server: McpServer, client: BugsinkClient) {
     // List Issues
@@ -90,6 +90,80 @@ export function registerIssueTools(server: McpServer, client: BugsinkClient) {
             } else {
                 output += "No events found for this issue.";
             }
+
+            return {
+                content: [{ type: "text", text: output }],
+            };
+        }
+    );
+
+    // Update Issue Status (resolve / mute / unresolve / unmute)
+    server.tool(
+        "update_issue_status",
+        i18n.t("tools.update_issue_status.description"),
+        {
+            issue_id: z.string().describe(i18n.t("tools.update_issue_status.args.issue_id")),
+            status: z.enum(['resolved', 'unresolved', 'muted']).describe(i18n.t("tools.update_issue_status.args.status")),
+            resolved_by_next_release: z.boolean().optional().describe(i18n.t("tools.update_issue_status.args.resolved_by_next_release")),
+        },
+        async ({ issue_id, status, resolved_by_next_release }: { issue_id: string; status: 'resolved' | 'unresolved' | 'muted'; resolved_by_next_release?: boolean }) => {
+            const input: { is_resolved?: boolean; is_muted?: boolean; is_resolved_by_next_release?: boolean } = {};
+
+            if (status === 'resolved') {
+                input.is_resolved = true;
+                input.is_muted = false;
+                if (resolved_by_next_release !== undefined) {
+                    input.is_resolved_by_next_release = resolved_by_next_release;
+                }
+            } else if (status === 'unresolved') {
+                input.is_resolved = false;
+                input.is_muted = false;
+                input.is_resolved_by_next_release = false;
+            } else if (status === 'muted') {
+                input.is_muted = true;
+                input.is_resolved = false;
+                input.is_resolved_by_next_release = false;
+            }
+
+            const issue = await client.updateIssue(issue_id, input);
+
+            return {
+                content: [{
+                    type: "text",
+                    text: i18n.t("tools.update_issue_status.success", {
+                        id: issue.id,
+                        status: getIssueStatus(issue),
+                    }),
+                }],
+            };
+        }
+    );
+
+    // Project Issue Summary
+    server.tool(
+        "project_issue_summary",
+        i18n.t("tools.project_issue_summary.description"),
+        {
+            project_id: z.number().describe(i18n.t("tools.project_issue_summary.args.project_id")),
+        },
+        async ({ project_id }: { project_id: number }) => {
+            const [unresolved, resolved, muted] = await Promise.all([
+                client.listIssues(project_id, { status: 'unresolved', limit: 1 }),
+                client.listIssues(project_id, { status: 'resolved', limit: 1 }),
+                client.listIssues(project_id, { status: 'muted', limit: 1 }),
+            ]);
+
+            // Get top 5 latest unresolved issues
+            const latestUnresolved = await client.listIssues(project_id, { status: 'unresolved', sort: 'last_seen', order: 'desc', limit: 5 });
+
+            const output = i18n.t("tools.project_issue_summary.response", {
+                project_id,
+                unresolved: unresolved.results.length,
+                resolved: resolved.results.length,
+                muted: muted.results.length,
+            }) + (latestUnresolved.results.length > 0
+                ? "\n\n" + i18n.t("tools.project_issue_summary.latest_unresolved") + "\n" + latestUnresolved.results.map(formatIssue).join('\n\n')
+                : "");
 
             return {
                 content: [{ type: "text", text: output }],

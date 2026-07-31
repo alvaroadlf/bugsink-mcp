@@ -94,4 +94,20 @@ export function registerEventTools(server: McpServer, client: BugsinkClient) {
             };
         }
     );
+
+    // Get Raw Event JSON
+    server.tool(
+        "get_event_raw",
+        i18n.t("tools.get_event_raw.description"),
+        {
+            event_id: z.string().describe(i18n.t("tools.get_event_raw.args.event_id")),
+        },
+        async ({ event_id }: { event_id: string }) => {
+            const json = await client.getEventRaw(event_id);
+
+            return {
+                content: [{ type: "text", text: json }],
+            };
+        }
+    );
 }

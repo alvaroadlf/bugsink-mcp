@@ -104,6 +104,29 @@ export const es = {
                 event_id: "El ID del evento (UUID)",
             },
         },
+        update_issue_status: {
+            description: "Cambiar el estado de un problema: resolver, silenciar o reabrir/activar.",
+            args: {
+                issue_id: "El ID del problema (UUID) a actualizar",
+                status: "Nuevo estado: 'resolved', 'unresolved' o 'muted'",
+                resolved_by_next_release: "Solo para 'resolved': marcar como resuelto en la siguiente release (opcional)",
+            },
+            success: "Problema {{id}} actualizado al estado '{{status}}'.",
+        },
+        project_issue_summary: {
+            description: "Obtener un resumen de problemas y los últimos problemas sin resolver de un proyecto.",
+            args: {
+                project_id: "El ID del proyecto",
+            },
+            response: "Resumen del proyecto {{project_id}}:\n  Sin resolver: {{unresolved}}\n  Resueltos: {{resolved}}\n  Silenciados: {{muted}}",
+            latest_unresolved: "Últimos problemas sin resolver:",
+        },
+        get_event_raw: {
+            description: "Obtener el JSON raw de un evento específico.",
+            args: {
+                event_id: "El ID del evento (UUID) a recuperar",
+            },
+        },
         list_releases: {
             description: "Listar releases de un proyecto.",
             args: {

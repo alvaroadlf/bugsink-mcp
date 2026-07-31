@@ -383,4 +383,28 @@ export class BugsinkClient {
       body: JSON.stringify(input),
     });
   }
+
+  /**
+   * Update an issue (resolve/mute/regression)
+   */
+  async updateIssue(issueId: string, input: UpdateIssueInput): Promise<Issue> {
+    return this.fetch<Issue>(`/issues/${issueId}/`, {
+      method: 'PATCH',
+      body: JSON.stringify(input),
+    });
+  }
+
+  /**
+   * Get raw event data as JSON string
+   */
+  async getEventRaw(eventId: string): Promise<string> {
+    const event = await this.getEvent(eventId);
+    return JSON.stringify(event, null, 2);
+  }
+}
+
+export interface UpdateIssueInput {
+  is_resolved?: boolean;
+  is_resolved_by_next_release?: boolean;
+  is_muted?: boolean;
 }

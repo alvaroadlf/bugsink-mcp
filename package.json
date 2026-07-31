@@ -1,6 +1,6 @@
 {
   "name": "@alvaroadlf/bugsink-mcp",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Professional MCP server for interacting with Bugsink error tracking via LLMs. Supports multiple languages.",
   "author": "Alvaro Araoz",
   "license": "MIT",

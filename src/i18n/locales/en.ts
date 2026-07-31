@@ -104,6 +104,29 @@ export const en = {
                 event_id: "The event ID (UUID) to get stacktrace for",
             },
         },
+        update_issue_status: {
+            description: "Change the status of an issue: resolve, mute, or unresolve/unmute.",
+            args: {
+                issue_id: "The issue ID (UUID) to update",
+                status: "New status: 'resolved', 'unresolved', or 'muted'",
+                resolved_by_next_release: "Only for 'resolved': mark as resolved by next release (optional)",
+            },
+            success: "Issue {{id}} status updated to '{{status}}'.",
+        },
+        project_issue_summary: {
+            description: "Get a summary of issue counts and latest unresolved issues for a project.",
+            args: {
+                project_id: "The project ID",
+            },
+            response: "Project {{project_id}} issue summary:\n  Unresolved: {{unresolved}}\n  Resolved: {{resolved}}\n  Muted: {{muted}}",
+            latest_unresolved: "Latest unresolved issues:",
+        },
+        get_event_raw: {
+            description: "Get the raw JSON of a specific event.",
+            args: {
+                event_id: "The event ID (UUID) to retrieve",
+            },
+        },
         list_releases: {
             description: "List releases for a project.",
             args: {
