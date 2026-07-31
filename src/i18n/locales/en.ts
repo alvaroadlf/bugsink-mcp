@@ -104,14 +104,34 @@ export const en = {
                 event_id: "The event ID (UUID) to get stacktrace for",
             },
         },
-        update_issue_status: {
-            description: "Change the status of an issue: resolve, mute, or unresolve/unmute.",
+        resolve_issue: {
+            description: "Mark an issue as resolved.",
             args: {
-                issue_id: "The issue ID (UUID) to update",
-                status: "New status: 'resolved', 'unresolved', or 'muted'",
-                resolved_by_next_release: "Only for 'resolved': mark as resolved by next release (optional)",
+                issue_id: "The issue ID (UUID) to resolve",
+                mode: "Resolution mode: 'now' (default), 'latest', or 'next'",
             },
-            success: "Issue {{id}} status updated to '{{status}}'.",
+            success: "Issue {{id}} resolved (mode: {{mode}}).",
+        },
+        mute_issue: {
+            description: "Mute an issue.",
+            args: {
+                issue_id: "The issue ID (UUID) to mute",
+            },
+            success: "Issue {{id}} muted.",
+        },
+        unmute_issue: {
+            description: "Unmute an issue.",
+            args: {
+                issue_id: "The issue ID (UUID) to unmute",
+            },
+            success: "Issue {{id}} unmuted.",
+        },
+        reopen_issue: {
+            description: "Reopen a resolved or muted issue.",
+            args: {
+                issue_id: "The issue ID (UUID) to reopen",
+            },
+            success: "Issue {{id}} reopened.",
         },
         project_issue_summary: {
             description: "Get a summary of issue counts and latest unresolved issues for a project.",

@@ -104,14 +104,34 @@ export const es = {
                 event_id: "El ID del evento (UUID)",
             },
         },
-        update_issue_status: {
-            description: "Cambiar el estado de un problema: resolver, silenciar o reabrir/activar.",
+        resolve_issue: {
+            description: "Marcar un problema como resuelto.",
             args: {
-                issue_id: "El ID del problema (UUID) a actualizar",
-                status: "Nuevo estado: 'resolved', 'unresolved' o 'muted'",
-                resolved_by_next_release: "Solo para 'resolved': marcar como resuelto en la siguiente release (opcional)",
+                issue_id: "El ID del problema (UUID) a resolver",
+                mode: "Modo de resolución: 'now' (por defecto), 'latest' o 'next'",
             },
-            success: "Problema {{id}} actualizado al estado '{{status}}'.",
+            success: "Problema {{id}} resuelto (modo: {{mode}}).",
+        },
+        mute_issue: {
+            description: "Silenciar un problema.",
+            args: {
+                issue_id: "El ID del problema (UUID) a silenciar",
+            },
+            success: "Problema {{id}} silenciado.",
+        },
+        unmute_issue: {
+            description: "Reactivar un problema silenciado.",
+            args: {
+                issue_id: "El ID del problema (UUID) a reactivar",
+            },
+            success: "Problema {{id}} reactivado.",
+        },
+        reopen_issue: {
+            description: "Reabrir un problema resuelto o silenciado.",
+            args: {
+                issue_id: "El ID del problema (UUID) a reabrir",
+            },
+            success: "Problema {{id}} reabierto.",
         },
         project_issue_summary: {
             description: "Obtener un resumen de problemas y los últimos problemas sin resolver de un proyecto.",

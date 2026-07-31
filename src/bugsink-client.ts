@@ -385,13 +385,32 @@ export class BugsinkClient {
   }
 
   /**
-   * Update an issue (resolve/mute/regression)
+   * Resolve an issue
    */
-  async updateIssue(issueId: string, input: UpdateIssueInput): Promise<Issue> {
-    return this.fetch<Issue>(`/issues/${issueId}/`, {
-      method: 'PATCH',
-      body: JSON.stringify(input),
-    });
+  async resolveIssue(issueId: string, mode: 'now' | 'latest' | 'next' = 'now'): Promise<Issue> {
+    const endpoint = mode === 'latest' ? `/issues/${issueId}/resolve-latest/` : mode === 'next' ? `/issues/${issueId}/resolve-next/` : `/issues/${issueId}/resolve/`;
+    return this.fetch<Issue>(endpoint, { method: 'POST' });
+  }
+
+  /**
+   * Mute an issue
+   */
+  async muteIssue(issueId: string): Promise<Issue> {
+    return this.fetch<Issue>(`/issues/${issueId}/mute/`, { method: 'POST' });
+  }
+
+  /**
+   * Unmute an issue
+   */
+  async unmuteIssue(issueId: string): Promise<Issue> {
+    return this.fetch<Issue>(`/issues/${issueId}/unmute/`, { method: 'POST' });
+  }
+
+  /**
+   * Reopen an issue
+   */
+  async reopenIssue(issueId: string): Promise<Issue> {
+    return this.fetch<Issue>(`/issues/${issueId}/reopen/`, { method: 'POST' });
   }
 
   /**
@@ -401,10 +420,4 @@ export class BugsinkClient {
     const event = await this.getEvent(eventId);
     return JSON.stringify(event, null, 2);
   }
-}
-
-export interface UpdateIssueInput {
-  is_resolved?: boolean;
-  is_resolved_by_next_release?: boolean;
-  is_muted?: boolean;
 }

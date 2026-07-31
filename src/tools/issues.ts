@@ -97,43 +97,74 @@ export function registerIssueTools(server: McpServer, client: BugsinkClient) {
         }
     );
 
-    // Update Issue Status (resolve / mute / unresolve / unmute)
+    // Resolve Issue
     server.tool(
-        "update_issue_status",
-        i18n.t("tools.update_issue_status.description"),
+        "resolve_issue",
+        i18n.t("tools.resolve_issue.description"),
         {
-            issue_id: z.string().describe(i18n.t("tools.update_issue_status.args.issue_id")),
-            status: z.enum(['resolved', 'unresolved', 'muted']).describe(i18n.t("tools.update_issue_status.args.status")),
-            resolved_by_next_release: z.boolean().optional().describe(i18n.t("tools.update_issue_status.args.resolved_by_next_release")),
+            issue_id: z.string().describe(i18n.t("tools.resolve_issue.args.issue_id")),
+            mode: z.enum(['now', 'latest', 'next']).optional().default('now').describe(i18n.t("tools.resolve_issue.args.mode")),
         },
-        async ({ issue_id, status, resolved_by_next_release }: { issue_id: string; status: 'resolved' | 'unresolved' | 'muted'; resolved_by_next_release?: boolean }) => {
-            const input: { is_resolved?: boolean; is_muted?: boolean; is_resolved_by_next_release?: boolean } = {};
-
-            if (status === 'resolved') {
-                input.is_resolved = true;
-                input.is_muted = false;
-                if (resolved_by_next_release !== undefined) {
-                    input.is_resolved_by_next_release = resolved_by_next_release;
-                }
-            } else if (status === 'unresolved') {
-                input.is_resolved = false;
-                input.is_muted = false;
-                input.is_resolved_by_next_release = false;
-            } else if (status === 'muted') {
-                input.is_muted = true;
-                input.is_resolved = false;
-                input.is_resolved_by_next_release = false;
-            }
-
-            const issue = await client.updateIssue(issue_id, input);
-
+        async ({ issue_id, mode }: { issue_id: string; mode: 'now' | 'latest' | 'next' }) => {
+            const issue = await client.resolveIssue(issue_id, mode);
             return {
                 content: [{
                     type: "text",
-                    text: i18n.t("tools.update_issue_status.success", {
-                        id: issue.id,
-                        status: getIssueStatus(issue),
-                    }),
+                    text: i18n.t("tools.resolve_issue.success", { id: issue.id, mode }),
+                }],
+            };
+        }
+    );
+
+    // Mute Issue
+    server.tool(
+        "mute_issue",
+        i18n.t("tools.mute_issue.description"),
+        {
+            issue_id: z.string().describe(i18n.t("tools.mute_issue.args.issue_id")),
+        },
+        async ({ issue_id }: { issue_id: string }) => {
+            const issue = await client.muteIssue(issue_id);
+            return {
+                content: [{
+                    type: "text",
+                    text: i18n.t("tools.mute_issue.success", { id: issue.id }),
+                }],
+            };
+        }
+    );
+
+    // Unmute Issue
+    server.tool(
+        "unmute_issue",
+        i18n.t("tools.unmute_issue.description"),
+        {
+            issue_id: z.string().describe(i18n.t("tools.unmute_issue.args.issue_id")),
+        },
+        async ({ issue_id }: { issue_id: string }) => {
+            const issue = await client.unmuteIssue(issue_id);
+            return {
+                content: [{
+                    type: "text",
+                    text: i18n.t("tools.unmute_issue.success", { id: issue.id }),
+                }],
+            };
+        }
+    );
+
+    // Reopen Issue
+    server.tool(
+        "reopen_issue",
+        i18n.t("tools.reopen_issue.description"),
+        {
+            issue_id: z.string().describe(i18n.t("tools.reopen_issue.args.issue_id")),
+        },
+        async ({ issue_id }: { issue_id: string }) => {
+            const issue = await client.reopenIssue(issue_id);
+            return {
+                content: [{
+                    type: "text",
+                    text: i18n.t("tools.reopen_issue.success", { id: issue.id }),
                 }],
             };
         }
